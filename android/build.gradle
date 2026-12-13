@@ -20,7 +20,10 @@ buildscript {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
+// AGP 9 has built-in Kotlin support and fails the build if the Kotlin plugin is applied as well.
+if (project.extensions.findByName('kotlin') == null) {
+    apply plugin: 'kotlin-android'
+}
 
 android {
     namespace = "com.getcapacitor.community.safearea"
